@@ -5,12 +5,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shadcn-iced",
   "compatibility_date": "2026-10-01",
-  // Served only on the custom domain shadcn-iced.r4ai.dev. It is not listed in
-  // `routes`: adding or changing it needs a token with Workers Routes Write on
-  // the zone, so it is set up once in the dashboard (Domains & Routes), and
-  // deploys only need Editor on the Worker.
-  "workers_dev": false,
-  "preview_urls": false,
+  // Fork CI only (not for upstream): upstream serves this only on the
+  // custom domain shadcn-iced.r4ai.dev, set up once in the dashboard
+  // (Domains & Routes) in the maintainer's account. The fork's account has
+  // no such domain, so previews get their URL from the workers.dev
+  // subdomain instead.
+  "workers_dev": true,
+  "preview_urls": true,
   // Worker Previews of pull requests (`wrangler preview`, `Preview site` of
   // `ci.yml`), served on pr-<number>.shadcn-iced.r4ai.dev: the custom domain
   // is enabled for "Production and Preview" in the dashboard, where it is
